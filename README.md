@@ -31,6 +31,7 @@ Le monde n'est pas sauvegardé. Si on recharge la page ou qu'on choisit « Nouve
 - **Un tour dure 10 minutes.** Ensuite, le jeu demande de passer la manette au frère.
 - **À 19h40, le jeu s'arrête.** Avant 19h50, on peut gagner 3 minutes de plus, une fois par jour, si les dents sont brossées. Un parent doit alors répondre à une multiplication.
 - **À 20h00, c'est fini pour la journée.** Le jeu se débloque à 6h00 le lendemain.
+- **Un soir spécial**, on peut donner une autre heure de fin pour une seule date (par exemple 20h20 le 7 décembre 2026).
 
 Tous les détails, et comment changer ces horaires : [docs/temps-de-jeu.md](docs/temps-de-jeu.md).
 

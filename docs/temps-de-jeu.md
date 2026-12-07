@@ -28,6 +28,22 @@ L'heure vient de l'horloge de l'ordinateur. Le jeu la vérifie chaque seconde, m
 - Le bonus ne marche **qu'une fois par jour**. Après les 3 minutes, l'écran dit « Les 3 minutes sont finies ! ».
 - Le bonus ne va jamais au-delà de 20h00.
 
+### Une exception pour un jour précis
+
+Pour un soir spécial, on peut donner une autre heure de fin pour une seule date. Ce soir-là :
+
+- le jeu continue jusqu'à cette heure, sans arrêt à 19h40 ;
+- à cette heure, il s'arrête pour de bon, sans proposer de bonus. L'écran dit « C'est l'heure : le jeu est fini pour aujourd'hui. À demain ! » ;
+- le lendemain, les horaires habituels reviennent tout seuls.
+
+Les exceptions se trouvent dans `EXTRA`, juste au-dessus de `curfewCheck`. Chaque date est écrite sans zéro devant le mois ni le jour (année-mois-jour), suivie de l'heure de fin en minutes :
+
+```js
+const EXTRA={'2026-12-7':20*60+20};
+```
+
+Ici, le 7 décembre 2026, le jeu s'arrête à 20h20. Pour ajouter un autre soir, on sépare les dates par des virgules, par exemple `{'2026-12-7':20*60+20,'2026-12-24':21*60}`.
+
 ## Changer les réglages
 
 Tout se trouve dans `index.html`. Il faut ouvrir le fichier dans un éditeur de texte et chercher les mots indiqués.
@@ -41,6 +57,7 @@ Tout se trouve dans `index.html`. Il faut ouvrir le fichier dans un éditeur de 
 | Limite pour demander le bonus | `19*60+50` (dans `curfewCheck`) | 19h50 |
 | Durée du bonus | `180000` | 180 000 millisecondes, soit 3 minutes |
 | Taille de la multiplication | `newQ` | De 12 à 41, multiplié par 3 à 9 |
+| Exceptions pour un jour précis | `const EXTRA=` | Le 7 décembre 2026 jusqu'à 20h20 |
 
 Les heures sont écrites en minutes depuis minuit : `19*60+40` veut dire 19 h et 40 min. Pour 19h30, on écrirait `19*60+30`.
 

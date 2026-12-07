@@ -399,12 +399,13 @@ const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let cfOn=false,cfBack='title',cfQa=0,cfChk=0;
 function newQ(){const a=12+Math.random()*30|0,b=3+Math.random()*7|0;cfQa=a*b;document.getElementById('cfQ').textContent=a+' × '+b;document.getElementById('cfA').value=''}
-function curfewCheck(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),night=m>=19*60+40||m<6*60,hard=m>=20*60||m<6*60;
+const EXTRA={'2026-12-7':20*60+20};
+function curfewCheck(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),ex=EXTRA[dayKey()],night=ex?(m>=ex||m<6*60):(m>=19*60+40||m<6*60),hard=ex?night:(m>=20*60||m<6*60);
  const bonusEnd=+(LS('cube-bonus-'+dayKey())||0),bonusOn=bonusEnd>Date.now();const ok=!night||(!hard&&bonusOn);
  if(!ok&&!cfOn){cfOn=true;cfBack=state==='play'||state==='pause'?'pause':state==='title'?'title':'pause';if(state==='play'){state='pause'}hide('pause');show('curfew');newQ();snd(523,.3,'triangle',.08);setTimeout(()=>snd(392,.4,'triangle',.08),250)}
  if(cfOn){const canBonus=!hard&&m<19*60+50&&!bonusEnd;document.getElementById('cfBonus').classList.toggle('hidden',!canBonus);
   document.getElementById('cfT').textContent=hard?'Bonne nuit !':bonusEnd?'Les 3 minutes sont finies !':"C'est l'heure d'arrêter !";
-  document.getElementById('cfP').textContent=hard?'Il est 20h : le jeu est fini pour aujourd\'hui. À demain !':canBonus?'Il est 19h40, le jeu s\'arrête.':'Le jeu est fini pour aujourd\'hui. À demain !';
+  document.getElementById('cfP').textContent=hard?(ex?'C\'est l\'heure :':'Il est 20h :')+' le jeu est fini pour aujourd\'hui. À demain !':canBonus?'Il est 19h40, le jeu s\'arrête.':'Le jeu est fini pour aujourd\'hui. À demain !';
   if(ok){cfOn=false;hide('curfew');if(cfBack==='title')show('title');state=cfBack==='title'?'title':'play'}}}
 document.getElementById('cfOk').onclick=()=>{const v=+document.getElementById('cfA').value;
  if(v===cfQa){LS('cube-bonus-'+dayKey(),String(Date.now()+180000));document.getElementById('cfErr').textContent='';toast('3 minutes de plus !');curfewCheck()}
