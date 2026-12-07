@@ -1,0 +1,49 @@
+# Temps de jeu
+
+Le jeu limite le temps de jeu de deux façons : un tour de 10 minutes pour partager la manette, et une heure du coucher.
+
+## Le tour de 10 minutes
+
+- Le chrono « Temps », en haut à gauche, compte le temps de jeu. Il s'arrête pendant la pause et dans les menus.
+- À **10:00**, le jeu se met en pause et affiche : « 10 minutes déjà ! Passe la manette à ton frère ».
+- Le bouton **C'est parti !** remet le chrono à zéro pour le joueur suivant.
+
+## L'heure du coucher
+
+L'heure vient de l'horloge de l'ordinateur. Le jeu la vérifie chaque seconde, même sur l'écran titre.
+
+| Heure | Ce qui se passe |
+|---|---|
+| **19h40** | Le jeu s'arrête : « C'est l'heure d'arrêter ! » |
+| De 19h40 à **19h50** | On peut demander le bonus de 3 minutes, une seule fois par jour (voir plus bas) |
+| **20h00** | « Bonne nuit ! » : le jeu est fini pour la journée, même pendant un bonus |
+| De 20h00 à **6h00** | Le jeu reste bloqué |
+| **6h00** | Le jeu se débloque |
+
+### Le bonus « dents brossées »
+
+- Entre 19h40 et 19h50, l'écran d'arrêt propose : « Dents brossées avant 19h50 ? 3 minutes de plus ! ».
+- Un parent doit répondre à une multiplication, par exemple 23 × 7. Le premier nombre va de 12 à 41, le second de 3 à 9.
+- Une bonne réponse donne **3 minutes de jeu en plus**. Une mauvaise réponse affiche une nouvelle question.
+- Le bonus ne marche **qu'une fois par jour**. Après les 3 minutes, l'écran dit « Les 3 minutes sont finies ! ».
+- Le bonus ne va jamais au-delà de 20h00.
+
+## Changer les réglages
+
+Tout se trouve dans `index.html`. Il faut ouvrir le fichier dans un éditeur de texte et chercher les mots indiqués.
+
+| Réglage | Chercher | Valeur actuelle |
+|---|---|---|
+| Durée d'un tour | `TURN=600` | 600 secondes, soit 10 minutes |
+| Début de l'arrêt | `19*60+40` (dans `curfewCheck`) | 19h40 |
+| Arrêt définitif | `20*60` (dans `curfewCheck`) | 20h00 |
+| Fin du blocage le matin | `6*60` (dans `curfewCheck`, deux fois) | 6h00 |
+| Limite pour demander le bonus | `19*60+50` (dans `curfewCheck`) | 19h50 |
+| Durée du bonus | `180000` | 180 000 millisecondes, soit 3 minutes |
+| Taille de la multiplication | `newQ` | De 12 à 41, multiplié par 3 à 9 |
+
+Les heures sont écrites en minutes depuis minuit : `19*60+40` veut dire 19 h et 40 min. Pour 19h30, on écrirait `19*60+30`.
+
+Le texte affiché à l'écran, comme « Il est 19h40 » ou « Il est 20h », est écrit à part, juste en dessous dans `curfewCheck`, et dans l'écran `curfew` en haut du fichier. Il faut le changer aussi si on change les heures.
+
+Le texte du tour, « Passe la manette à ton frère », se trouve dans l'écran `turn` en haut du fichier.
