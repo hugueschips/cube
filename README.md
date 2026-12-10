@@ -24,6 +24,7 @@ La partie se sauvegarde toute seule toutes les 30 secondes. Quand on rouvre la p
 - Faire apparaître un château magique avec la baguette.
 - Être suivi par une armée gentille de 10 soldats.
 - Attaquer le château des Grognons et vaincre le Roi Grognon.
+- Trouver les 5 clés cachées, ouvrir les coffres du château des Grognons et gagner des étoiles qui rendent plus fort.
 - Faire un triple saut et voler avec un jetpack, jusqu'à la grande plateforme dans le ciel.
 - Sentir la manette vibrer quand on se fait taper ou qu'on atterrit fort.
 

@@ -16,6 +16,7 @@ Le message « Partie sauvegardée » s'affiche un instant en bas à droite. Le m
 - Le monde, avec toutes les briques posées, prises ou cassées et les trous de TNT.
 - La place du héros et la position de la caméra.
 - Le score, la barre de briques, la brique choisie et l'arme.
+- Les clés trouvées, les coffres ouverts et les étoiles.
 - Le château magique, ses gardes, les voitures et les camions.
 
 Les Grognons, l'armée gentille et le Roi Grognon ne sont pas sauvegardés : ils réapparaissent d'eux-mêmes.

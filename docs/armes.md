@@ -21,6 +21,13 @@ Les armes défilent dans cet ordre : Mains, Épée, Hache, Pioche, Casse-tête, 
 
 Si aucun Grognon n'est à portée, taper fait la même chose qu'avec les mains : parler à un habitant, monter en voiture ou prendre un bloc.
 
+## Les étoiles rendent les armes plus fortes
+
+Les étoiles gagnées en ouvrant les coffres (voir [regles.md](regles.md)) changent les armes :
+
+- chaque étoile fait toucher un peu plus loin ;
+- à partir de 2 étoiles, **toutes les armes donnent des coups forts**, même les mains et l'épée. Le Roi Grognon tombe alors en 3 coups.
+
 ## Le bouclier
 
 Le héros porte un bouclier rouge et jaune au bras gauche. S'il est **tourné vers un Grognon** qui l'attaque, et qu'il n'est pas lui-même en train de frapper, il bloque le coup. Le message « Bloqué ! » apparaît et le héros recule moins loin.

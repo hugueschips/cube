@@ -48,6 +48,35 @@ Toutes les 70 secondes, une armée de 10 Grognons arrive en groupe (6 soldats, 3
 - Il faut lui retirer 6 points de vie : **6 coups normaux ou 3 coups forts**. Une TNT compte comme un coup fort.
 - Quand il est vaincu, il y a un feu d'artifice et le score gagne **10 points**. Un nouveau Roi revient 1 minute 30 plus tard.
 
+## Les clés, les coffres et les étoiles
+
+C'est la grande quête de l'île : 5 clés, 5 coffres et 5 étoiles.
+
+### Les clés
+
+- Il y a **5 clés cachées** sur l'île : rouge, bleue, jaune, verte et rose. Chacune est un bloc de sa couleur, aux côtés dorés.
+- Elles sont **enterrées à 3 cases sous le sol** et gardées par une bande de 4 Grognons. Quand on en abat, d'autres arrivent.
+- À moins de 16 cases d'une clé, un message prévient, par exemple : « Une clé rouge est cachée sous les Grognons ! ».
+- Pour prendre une clé, on creuse jusqu'à elle puis on la tape ou on la casse. Une explosion de TNT la ramasse aussi.
+- Les clés trouvées s'affichent en haut de l'écran, à côté des étoiles.
+
+### Les coffres
+
+- Les **5 coffres** sont dans le château des Grognons : un dans chacune des 4 tours d'angle, au rez-de-chaussée, et un dans le donjon. Chaque coffre est un bloc de la couleur d'une clé, aux côtés sombres.
+- On ouvre un coffre en le tapant ou en le cassant, **avec la clé de la même couleur**. Sans elle, un message dit : « Il faut la clé … ! ».
+- La TNT ne casse pas les coffres.
+
+### Les étoiles
+
+- Chaque coffre ouvert donne **une étoile**, avec un feu d'artifice. Il y a 5 étoiles en tout.
+- Les étoiles s'affichent en haut de l'écran (★★☆☆☆) et flottent au-dessus de la tête du héros.
+- Chaque étoile rend le héros plus fort :
+  - il court plus vite, à pied comme en voiture ;
+  - son jetpack monte plus vite et plus haut ;
+  - ses armes touchent plus loin.
+- **À partir de 2 étoiles, tous les coups sont des coups forts**, quelle que soit l'arme. Les coups lancent alors des étincelles dorées.
+- Les clés et les étoiles sont sauvegardées. « Nouvelle île » les remet à zéro.
+
 ## Les amis
 
 ### L'armée gentille

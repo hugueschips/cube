@@ -48,7 +48,7 @@ kbd{font:800 13px Nunito,sans-serif;background:#23305a;color:#fff;border-radius:
 <body>
 <canvas id="c"></canvas>
 <div class="pill" id="chrono">Temps<b id="tm">0:00</b></div>
-<div class="hud top"><div class="pill">Méchants en briques<b id="sc">0</b></div><div class="pill">Arme<b id="wp">Épée</b></div><div class="pill" id="padst">Clavier</div></div>
+<div class="hud top"><div class="pill">Méchants en briques<b id="sc">0</b></div><div class="pill">Arme<b id="wp">Épée</b></div><div class="pill">Étoiles<b id="stars" style="color:#ffd21f">☆☆☆☆☆</b><span id="keysHud" style="margin-left:8px"></span></div><div class="pill" id="padst">Clavier</div></div>
 <div class="hud bar" id="bar"></div>
 <div id="toast"></div>
 <div id="saved" style="position:fixed;right:14px;bottom:86px;font:800 13px Nunito,sans-serif;background:rgba(20,30,60,.55);padding:4px 10px;border-radius:10px;opacity:0;transition:opacity .6s;pointer-events:none">Partie sauvegardée</div>
@@ -144,8 +144,21 @@ function gen(){world.fill(0);
   h=Math.max(4,Math.min(H-10,h));
   for(let y=0;y<=h;y++)set(x,y,z,y===h?1:y>h-3?2:3)}
  VILLAGES.length=0;for(const[vx,vz]of[[100,80],[30,30],[135,135],[40,125]])makeVillage(vx,vz);
- darkCastle(85,18);skyPlatform(65,100);
+ darkCastle(85,18);skyPlatform(65,100);placeKeys();
 }
+const KEYC=['#ff3b30','#1f8bff','#ffd21f','#2fd65a','#ff5fb4'],KEYN=['rouge','bleue','jaune','verte','rose'];
+KEYC.forEach((c,k)=>{PAL[21+k]=[c,'#ffe9a0',c];PAL[26+k]=[c,'#3a3f4c',c];for(const i of[21+k,26+k])COL[i]=PAL[i].map(h=>new THREE.Color(h))});
+const KEYSPOTS=[];let kys=[0,0,0,0,0],stars=0;
+function placeKeys(){KEYSPOTS.length=0;[[20,70],[120,22],[150,95],[100,145],[10,150]].forEach(([x,z],k)=>{const t=topAt(x,z),y=Math.max(2,t-3);set(x,y,z,21+k);KEYSPOTS.push({x:x+.5,z:z+.5,y,k,hint:false})})}
+let starG=null;function hudStars(){if(!starG&&typeof hero!=='undefined'){starG=new THREE.Group();starG.position.y=2.35;hero.add(starG);for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),new THREE.MeshBasicMaterial({color:'#ffd21f'}));m.rotation.z=Math.PI/4;m.position.x=(i-2)*.26;starG.add(m)}}
+ if(starG)starG.children.forEach((m,i)=>m.visible=i<stars);document.getElementById('stars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
+ document.getElementById('keysHud').innerHTML=kys.map((v,k)=>v===1?`<i style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 2px;vertical-align:-2px;background:${KEYC[k]};box-shadow:0 0 0 2px #fff"></i>`:'').join('')}
+function collectKey(k){if(kys[k])return;kys[k]=1;hudStars();rumble(300,.6,.6);[660,880,1100].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.07),i*90));
+ toast('Clé '+KEYN[k]+' trouvée ! Ouvre le coffre '+KEYN[k].replace(/e$/,'')+' du château méchant')}
+function tryOpen(bt){const id=get(...bt),k=id-26;if(kys[k]!==1){toast(kys[k]===2?'Ce coffre est déjà ouvert':'Il faut la clé '+KEYN[k]+' !');snd(200,.15,'square',.04);return}
+ kys[k]=2;stars=Math.min(5,stars+1);edit(bt[0],bt[1],bt[2],0);hudStars();rumble(600,1,1);
+ for(let i=0;i<6;i++)setTimeout(()=>{burst(bt[0]+.5,bt[1]+1,bt[2]+.5,['#ffd21f','#ffffff',KEYC[k]][i%3],16);snd(700+i*150,.2,'triangle',.07)},i*150);
+ toast('Étoile '+stars+' / 5 ! Tu cours plus vite, tu voles plus haut et ton arme est plus forte')}
 const VILLAGES=[],DC={x:0,z:0,y:0},SKY={x:65.5,z:100.5,y:41};
 function skyPlatform(cx,cz){const y=40,R=13;for(let i=-R;i<=R;i++)for(let j=-R;j<=R;j++){const e=Math.max(Math.abs(i),Math.abs(j));
  set(cx+i,y,cz+j,e===R?9:(Math.abs(i)===Math.abs(j)?14:10));if(e===R&&Math.abs(i)>2&&Math.abs(j)>2)set(cx+i,y+1,cz+j,9)}
@@ -166,6 +179,7 @@ function darkCastle(cx,cz){const hs=[];for(let i=-15;i<=15;i+=3)for(let j=-15;j<
   let id=17;if(j===0&&y===12&&(i===-2||i===2))id=19;if(j===0&&y===9&&Math.abs(i)<=2)id=19;S(i,y,j,id)}
  for(let k=0;k<6;k++)for(let i=-5+k;i<=5-k;i++)for(let j=-1+k;j<=9-k;j++)if(i===-5+k||i===5-k||j===-1+k||j===9-k||k===5)S(i,19+k,j,18);
  tw(-1,3,3,30);
+ [[-11,-11],[11,-11],[-11,11],[11,11],[0,4]].forEach(([i,j],k)=>{S(i,1,j,26+k);S(i,2,j,0)});
  for(let i=-2;i<=2;i++)for(let st=1;st<=20;st++){const x=cx+i,z=cz+16+st,t=hc-st,g=topAt(x,z);for(let y=t+1;y<H;y++)set(x,y,z,0);for(let y=g+1;y<=t;y++)set(x,y,z,17);if(t>=1)set(x,t,z,4);if(g>=t)break}
  for(let i=-16;i<=16;i++)for(const j of[-17,17])for(let y=topAt(cx+i,cz+j);y<hc-1;y++)set(cx+i,y,cz+j,17);
  DC.x=cx+.5;DC.z=cz+4.5;DC.y=hc+1;DC.cx=cx;DC.cz=cz;DC.hc=hc}
@@ -366,6 +380,9 @@ function makeEnemy(x,z,kind){const g=new THREE.Group(),b=new THREE.Group();g.add
  scene.add(g);const e={g,b,arm,w,sh,shm,kind,hp:sh?2:1,x,z,y:surface(x,z,H-1),t:Math.random()*9,cool:0,vy:0,swing:0,dig:0,flash:0};g.position.set(x,e.y,z);enemies.push(e);return e}
 let boss=null,bossT=0,dcSeen=false;
 function spawnBoss(){const e=makeEnemy(DC.x,DC.z);e.boss=true;e.hp=6;e.home=[DC.x,DC.z];e.g.scale.setScalar(2.2);box(.7,.25,.7,'#ffd21f',0,1.45,0,e.b);for(const[a,c]of[[-.25,-.25],[.25,-.25],[-.25,.25],[.25,.25]])box(.12,.18,.12,'#ffd21f',a,1.65,c,e.b);boss=e}
+function tickKeyGuards(dt){for(const sp of KEYSPOTS){if(kys[sp.k])continue;const x=sp.x+W*Math.round((pl.x-sp.x)/W),z=sp.z+D*Math.round((pl.z-sp.z)/D),d=Math.hypot(pl.x-x,pl.z-z);
+ if(d<16&&!sp.hint){sp.hint=true;toast('Une clé '+KEYN[sp.k]+' est cachée sous les Grognons !')}if(d>30)sp.hint=false;
+ if(d<60){const n=enemies.filter(e=>e.guard===sp.k).length;if(n<4&&Math.random()<dt*1.5){const a=Math.random()*6.28,e=makeEnemy(x+Math.sin(a)*4,z+Math.cos(a)*4,Math.random()<.5?'soldat':undefined);e.guard=sp.k;e.home=[x,z]}}}}
 function dcNear(){return[DC.x+W*Math.round((pl.x-DC.x)/W),DC.z+D*Math.round((pl.z-DC.z)/D)]}
 function spawnEnemy(){const a=Math.random()*6.28,r=16+Math.random()*12,q=Math.random();if(surface(pl.x+Math.sin(a)*r,pl.z+Math.cos(a)*r,H-1)>36)return;makeEnemy(pl.x+Math.sin(a)*r,pl.z+Math.cos(a)*r,q<.25?'soldat':q<.4?'archer':undefined)}
 const earrows=[];
@@ -403,7 +420,7 @@ function placeTarget(){const[x,z]=frontCell(),fy=Math.floor(pl.y+.01);
  let y;if(get(x,fy,z)){y=null;for(let j=fy+1;j<=fy+2;j++)if(!get(x,j,z)){y=j;break}if(y==null)return null}else if(!get(x,fy-1,z))y=fy-1;else y=fy;
  if(overlapsPlayer(x,y,z))return null;return[x,y,z]}
 function breakTarget(){const[x,z]=frontCell(),fy=Math.floor(pl.y+.01);for(const y of[fy,fy+1,fy+2,fy-1])if(y>0&&get(x,y,z))return[x,y,z];return null}
-function takeBlock(bt,quiet){const id=get(...bt);if(!id||bt[1]<1)return;edit(bt[0],bt[1],bt[2],0);burst(bt[0]+.5,bt[1]+.5,bt[2]+.5,PAL[id][0],8);
+function takeBlock(bt,quiet){const id=get(...bt);if(!id||bt[1]<1)return;if(id>=26&&id<=30){if(!quiet)tryOpen(bt);return}if(id>=21&&id<=25){collectKey(id-21);edit(bt[0],bt[1],bt[2],0);burst(bt[0]+.5,bt[1]+.5,bt[2]+.5,KEYC[id-21],14);return}edit(bt[0],bt[1],bt[2],0);burst(bt[0]+.5,bt[1]+.5,bt[2]+.5,PAL[id][0],8);
  if(quiet)return;snd(500,.12,'triangle',.06,1.6);let i=HOT.indexOf(id);if(i<0){i=HOT[sel]===16?HOT.length-2:sel;HOT[i]=id}sel=i;drawBar();toast('Brique prise !')}
 // ---------- Boucle ----------
 let last=performance.now(),spawnT=0,shake=0,playT=0;
@@ -537,7 +554,7 @@ function boomSnd(){try{AC=AC||new AudioContext();const n=AC.sampleRate*.8,b=AC.c
  const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();f.type='lowpass';f.frequency.value=700;g.gain.value=.5;s.buffer=b;s.connect(f).connect(g).connect(AC.destination);s.start()}catch(e){}}
 function explode(x,y,z){const r=4.6,ks=new Set();
  for(let dx=-5;dx<=5;dx++)for(let dy=-5;dy<=5;dy++)for(let dz=-5;dz<=5;dz++){const X=x+dx,Y=y+dy,Z=z+dz;if(Y<1||Y>=H||dx*dx+dy*dy+dz*dz>r*r)continue;const id=get(X,Y,Z);if(!id)continue;
-  if(id===16&&(dx||dy||dz)){ignite(X,Y,Z,.2+Math.random()*.2);continue}set(X,Y,Z,0);ks.add((wx(X)/CH|0)+','+(wz(Z)/CH|0))}
+  if(id===16&&(dx||dy||dz)){ignite(X,Y,Z,.2+Math.random()*.2);continue}if(id>=26&&id<=30)continue;if(id>=21&&id<=25)collectKey(id-21);set(X,Y,Z,0);ks.add((wx(X)/CH|0)+','+(wz(Z)/CH|0))}
  for(const k of ks){const[a,b]=k.split(',').map(Number);buildChunk(a,b);for(const[ox,oz]of[[1,0],[-1,0],[0,1],[0,-1]])buildChunk((a+ox+NC)%NC,(b+oz+NC)%NC)}placeChunks();
  burst(x+.5,y+.5,z+.5,'#ff8a1f',18);burst(x+.5,y+.5,z+.5,'#ffd21f',14);burst(x+.5,y+.5,z+.5,'#555a66',12);boomSnd();
  const dd=Math.hypot(pl.x-x-.5,pl.y-y,pl.z-z-.5);shake=Math.max(shake,dd<20?.6:.2);if(dd<25)rumble(dd<8?500:250,dd<8?1:.5,.6);
@@ -594,11 +611,11 @@ function tickFolks(dt){for(const f of folks){f.ox=W*Math.round((pl.x-f.x)/W);f.o
  f.g.position.set(f.x+f.ox,f.y,f.z+f.oz);f.g.rotation.y=f.f;const sw=moving?Math.sin(f.t*9)*.6:0;f.a1.rotation.x=sw;f.a2.rotation.x=f.talk>0?-2.4+Math.sin(f.t*12)*.3:-sw;
  f.b.position.y=moving?Math.abs(Math.sin(f.t*9))*.08:0}}
 let world0=null;
-function newWorld(){gen();world0=world.slice();spawnFolks();if(boss){scene.remove(boss.g);boss=null}bossT=0;buildAll();spawnPlayer();for(const e of enemies.slice())scene.remove(e.g);enemies.length=0;cy=Math.PI;hero.position.set(pl.x,pl.y,pl.z);placeChunks()}
+function newWorld(){gen();world0=world.slice();kys=[0,0,0,0,0];stars=0;hudStars();spawnFolks();if(boss){scene.remove(boss.g);boss=null}bossT=0;buildAll();spawnPlayer();for(const e of enemies.slice())scene.remove(e.g);enemies.length=0;cy=Math.PI;hero.position.set(pl.x,pl.y,pl.z);placeChunks()}
 newWorld();setWeapon(1);makeCar(pl.x+4,pl.z+3,0);makeCar(pl.x-5,pl.z+4,1);makeTruck(pl.x-2,pl.z-6,.5);
 // ---------- Sauvegardes ----------
 function snapshot(){const d=[];for(let i=0;i<world.length;i++)if(world[i]!==world0[i])d.push(i.toString(36)+':'+world[i].toString(36));
- return{v:1,t:Date.now(),seed,diff:d.join(','),pl:[pl.x,pl.y,pl.z,pl.f],cam:[cy,cd],score,hot:HOT.slice(),sel,wsel,
+ return{v:1,t:Date.now(),seed,keys:kys.slice(),stars,diff:d.join(','),pl:[pl.x,pl.y,pl.z,pl.f],cam:[cy,cd],score,hot:HOT.slice(),sel,wsel,
   castle,sold:soldiers.filter(s=>!s.army).map(s=>[s.x,s.y,s.z,s.archer?1:0,s.hx,s.hz]),cars:cars.map(c=>[c.x,c.y,c.z,c.f,c.truck?1:0])}}
 function restore(o){if(!o||o.v!==1)return false;if(pl.car)pl.car=null;seed=o.seed;newWorld();
  if(o.diff)for(const p of o.diff.split(',')){const[a,b]=p.split(':');world[parseInt(a,36)]=parseInt(b,36)}buildAll();placeChunks();
@@ -607,7 +624,7 @@ function restore(o){if(!o||o.v!==1)return false;if(pl.car)pl.car=null;seed=o.see
  for(const s of soldiers.slice())if(!s.army){scene.remove(s.g);soldiers.splice(soldiers.indexOf(s),1)}
  for(const q of o.sold||[]){const s=makeSoldier(q[0],q[1],q[2],!!q[3]);s.hx=q[4];s.hz=q[5]}
  for(const c of cars)scene.remove(c.g);cars.length=0;for(const c of o.cars||[]){const k=(c[4]?makeTruck:makeCar)(c[0],c[2],c[3]);k.y=c[1]}
- hero.position.set(pl.x,pl.y,pl.z);return true}
+ kys=o.keys||[0,0,0,0,0];stars=o.stars||0;hudStars();hero.position.set(pl.x,pl.y,pl.z);return true}
 let dbP=null,uid=null,lastHour=+(LS('cube-hour-t')||0),saveTick=30,loadedT=0;
 (async()=>{try{const db=await claude.use('db'),us=await claude.use('user');if(!db||!us)return;uid=await us.id();dbP=db;
  const snap=await db.collection('data/users/'+uid).doc('auto').get();if(snap.exists&&!snap.metadata?.fromCache){const d=snap.data();if(d.t>loadedT+5000&&state==='title'){const o=JSON.parse(d.json);if(restore(o)){loadedT=o.t;toast('Partie retrouvée !')}}}}catch(e){}})();
@@ -666,16 +683,16 @@ function step(dt,ps,edge){
  if(wheel){cd=Math.max(4,Math.min(16,cd+wheel*.8));wheel=0}
  cp=.25+(cd-4)/12*.3;
  const Fx=-Math.sin(cy),Fz=-Math.cos(cy),Rx=-Fz,Rz=Fx;
- let mx=Rx*ix-Fx*iy,mz=Rz*ix-Fz*iy;const mag=Math.min(1,Math.hypot(mx,mz)),maxS=pl.car?(pl.car.truck?13:17):7.5;
+ let mx=Rx*ix-Fx*iy,mz=Rz*ix-Fz*iy;const mag=Math.min(1,Math.hypot(mx,mz)),maxS=(pl.car?(pl.car.truck?13:17):7.5)*(1+.12*stars);
  if(mag>.05){const ta=Math.atan2(mx,mz);pl.f=lerpA(pl.f,ta,dt*(pl.car?3.2:pl.g?(pl.sp<2?20:10):4));
   pl.sp+=(mag*maxS-pl.sp)*Math.min(1,dt*(pl.g||pl.hold>.3?6:2.5))}else pl.sp=Math.max(0,pl.sp-dt*(pl.g?28:6));
  camIdle+=dt;if(camIdle>1.5&&pl.sp>3)cy=lerpA(cy,pl.f+Math.PI,dt*.6);
  if(jumpDown)pl.buf=.15;else pl.buf=(pl.buf||0)-dt;
  if(pl.buf>0&&(pl.g||pl.coy>0)){pl.buf=0;pl.coy=0;pl.jc=(performance.now()/1000-pl.land<.35&&pl.sp>3)?Math.min(3,pl.jc+1):1;
   pl.vy=[0,10,12.5,15.5][pl.jc];if(pl.jc===3)pl.flip=1;snd(300+pl.jc*120,.15,'square',.05,1.8);pl.g=false}
- if(jumpHeld&&!pl.g)pl.hold=(pl.hold||0)+dt;else pl.hold=0;const jet=pl.hold>.3;if(jet){pl.jetUsed=true;pl.jr=(pl.jr||0)-dt;if(pl.jr<0){pl.jr=.15;rumble(200,.04,.18)}}if(!pl.g)pl.peak=Math.max(pl.peak??pl.y,pl.y);
+ if(jumpHeld&&!pl.g)pl.hold=(pl.hold||0)+dt;else pl.hold=0;const jet=pl.hold>.3;if(jet){pl.jetUsed=true;pl.jr=(pl.jr||0)-dt;if(pl.jr<0){pl.jr=.15;rumble(200,.35,.6)}}if(!pl.g)pl.peak=Math.max(pl.peak??pl.y,pl.y);
  let gr=-32;if(pl.vy>0&&!jumpHeld)gr*=2.2;pl.vy=Math.max(-30,pl.vy+gr*dt);
- if(jet){pl.vy=Math.min(pl.y>H+12?0:7,pl.vy+75*dt);pl.flip=0;pl.jt=(pl.jt||0)-dt;if(pl.jt<0){pl.jt=.03;const a=Math.sin(pl.f),b=Math.cos(pl.f);
+ if(jet){pl.vy=Math.min(pl.y>H+12+3*stars?0:7+stars,pl.vy+75*dt);pl.flip=0;pl.jt=(pl.jt||0)-dt;if(pl.jt<0){pl.jt=.03;const a=Math.sin(pl.f),b=Math.cos(pl.f);
   for(const sx of[-.18,.18]){const m=new THREE.Mesh(pGeo,new THREE.MeshBasicMaterial({color:Math.random()<.5?'#ff8a1f':'#ffd21f'}));m.position.set(pl.x-a*.45+b*sx,pl.y+.6,pl.z-b*.45-a*sx);scene.add(m);parts.push({m,vx:(Math.random()-.5),vy:-6,vz:(Math.random()-.5),l:.35})}
   if(Math.random()<.3)snd(90+Math.random()*40,.05,'sawtooth',.015)}}
  const vx=Math.sin(pl.f)*pl.sp+pl.kx,vz=Math.cos(pl.f)*pl.sp+pl.kz;pl.kx*=Math.pow(.02,dt);pl.kz*=Math.pow(.02,dt);
@@ -692,11 +709,11 @@ function step(dt,ps,edge){
  const pt=placeTarget(),bt=breakTarget(),W_=WEAPONS[wsel].id;
  if(hitDown&&W_==='tnt'){throwTNT();pl.punch=pl.pmax=.3}
  else if(hitDown){const[a,b]=fwd();let hit=false;
-  const reach=W_==='epee'?3.4:W_==='masse'?3.2:W_==='main'?2.2:2.7,arc=W_==='masse'?-1.1:W_==='epee'?.2:.4;
+  const reach=(W_==='epee'?3.4:W_==='masse'?3.2:W_==='main'?2.2:2.7)+.4*stars,arc=W_==='masse'?-1.1:W_==='epee'?.2:.4;
   pl.punch=pl.pmax=W_==='masse'?.45:.3;snd(W_==='masse'?120:200,.12,'sawtooth',.05,.5);
   if(W_==='masse'){ring.position.set(pl.x,pl.y+.05,pl.z);ring.material.opacity=.8;ring.scale.set(1,1,1)}
   for(const e of enemies.slice()){const dx=e.x-pl.x,dz=e.z-pl.z,dd=Math.hypot(dx,dz)||.01;if(Math.abs(e.y-pl.y)>2.2)continue;
-   if(dd<1.3||(dd<reach&&(dx*a+dz*b)/dd>arc)){hitEnemy(e,W_==='hache'||W_==='masse',dx/dd,dz/dd);hit=true}}
+   if(dd<1.3||(dd<reach&&(dx*a+dz*b)/dd>arc)){hitEnemy(e,W_==='hache'||W_==='masse'||stars>=2,dx/dd,dz/dd);if(stars)burst(e.x,e.y+1,e.z,'#ffd21f',2+stars*2);hit=true}}
   const folk=!hit&&!pl.car&&folkNear(2.4);if(folk){folk.talk=2;toast(SAY[Math.random()*SAY.length|0]);snd(700,.08,'triangle',.05,1.3);hit=true}
   const car=!hit&&(pl.car||carNear(2.6));
   if(car&&pl.car){const c=pl.car;pl.car=null;for(const[o1,o2]of[[1.6,0],[-1.6,0],[0,2],[0,-2]]){const x=pl.x+Math.cos(pl.f)*o1+Math.sin(pl.f)*o2,z=pl.z-Math.sin(pl.f)*o1+Math.cos(pl.f)*o2;if(!collide(x,pl.y,z)){pl.x=x;pl.z=z;break}}pl.sp=0;toast('Tu sors de la voiture')}
@@ -709,15 +726,17 @@ function step(dt,ps,edge){
  if(pt){ghost.visible=true;ghost.position.set(pt[0]+.5,pt[1]+.5,pt[2]+.5);ghost.material.color.set(PAL[HOT[sel]][1]||PAL[HOT[sel]][0])}else ghost.visible=false;
  if(bt){brk.visible=true;brk.position.set(bt[0]+.5,bt[1]+.5,bt[2]+.5)}else brk.visible=false;
  if(placeDown&&pt){if(pt[3])pl.y=Math.max(pl.y,pt[1]+1.01);if(!collide(pl.x,pl.y,pl.z)||pt[3]){edit(pt[0],pt[1],pt[2],HOT[sel]);snd(440,.06,'square',.05);pl.punch=pl.pmax=.15}}}
- if(brkDown&&bt){takeBlock(bt,true);snd(200,.1,'square',.05,.6);pl.punch=pl.pmax=.2}
+ if(brkDown&&bt){if(get(...bt)>=26&&get(...bt)<=30)tryOpen(bt);else takeBlock(bt,true);snd(200,.1,'square',.05,.6);pl.punch=pl.pmax=.2}
  tickFuses(dt);tickBombs(dt);tickCars(dt);tickFolks(dt);tickSoldiers(dt);if(pl.car&&pl.sp>1&&Math.random()<dt*6)snd(70+pl.sp*5,.08,'sawtooth',.02);
  // méchants
  const[dcx,dcz]=dcNear(),nearDC=Math.hypot(pl.x-dcx,pl.z-dcz)<45;if(nearDC&&!dcSeen){dcSeen=true;toast('Le château des Grognons !')}if(!nearDC)dcSeen=false;
  if(!boss){bossT-=dt;if(bossT<=0)spawnBoss()}
+ tickKeyGuards(dt);
  spawnT-=dt;if(spawnT<0){spawnT=nearDC?1.5:3;if(enemies.length<(nearDC?11:6)){if(nearDC){const q=Math.random();makeEnemy(dcx+(Math.random()-.5)*16,dcz+(Math.random()-.5)*10,q<.45?'soldat':q<.7?'archer':undefined)}else spawnEnemy()}if(nearDC&&Math.random()<.5)wallArchers();{}}
  for(const e of enemies.slice()){e.t+=dt;e.cool-=dt;e.swing-=dt;e.dig-=dt;e.flash-=dt;const dp=Math.hypot(pl.x-e.x,pl.z-e.z);let tg=null;
   if(!e.boss&&!e.wall){let bd=e.army?16:6;for(const s of soldiers)if(s.army){const d=Math.hypot(s.x-e.x,s.z-e.z);if(d<bd&&d<dp){bd=d;tg=s}}}
-  const dx=(tg?tg.x:pl.x)-e.x,dz=(tg?tg.z:pl.z)-e.z,dd=Math.hypot(dx,dz)||.01;
+  let dx=(tg?tg.x:pl.x)-e.x,dz=(tg?tg.z:pl.z)-e.z,dd=Math.hypot(dx,dz)||.01;
+  if(e.guard!=null){const ox=W*Math.round((pl.x-e.x)/W),oz=D*Math.round((pl.z-e.z)/D);e.x+=ox;e.z+=oz;e.home[0]+=ox;e.home[1]+=oz;if(dp>12&&!tg){dx=e.home[0]-e.x;dz=e.home[1]-e.z;dd=Math.hypot(dx,dz)||.01;if(dd<2.5){dx=Math.sin(e.t)*.1;dz=Math.cos(e.t)*.1;dd=3}}}
   if(e.boss){const ox=W*Math.round((pl.x-e.x)/W),oz=D*Math.round((pl.z-e.z)/D);e.x+=ox;e.z+=oz;e.home[0]+=ox;e.home[1]+=oz}
   else if(dp>48){scene.remove(e.g);enemies.splice(enemies.indexOf(e),1);continue}
   if((e.kind==='archer')&&dd<(e.wall?20:13)&&Math.abs(e.y-pl.y)<14){e.g.rotation.y=Math.atan2(dx,dz);if(e.cool<=0){e.cool=e.wall?2.5:2.2;e.swing=.3;shootAt(e)}}

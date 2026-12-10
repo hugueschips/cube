@@ -78,7 +78,7 @@ En haut à droite, l'écran affiche « Manette ✓ » et le numéro du dernier b
 
 ### Vibrations
 
-La manette vibre quand le héros se fait taper, quand il vole et quand il atterrit :
+La manette vibre quand le héros se fait taper, quand il vole, quand il atterrit, et quand il trouve une clé ou ouvre un coffre :
 
 | Ce qui arrive | Vibration |
 |---|---|
@@ -86,7 +86,9 @@ La manette vibre quand le héros se fait taper, quand il vole et quand il atterr
 | Flèche | Moyenne |
 | Coup bloqué par le bouclier | Courte et légère |
 | TNT qui explose près du héros | Forte si elle est tout près, plus douce si elle est plus loin |
-| Vol en jetpack | Petit ronronnement léger tant qu'on vole |
+| Vol en jetpack | Moyenne tant qu'on vole (moins forte qu'à l'atterrissage) |
+| Clé trouvée | Moyenne |
+| Coffre ouvert | Forte |
 | Atterrissage après un vol en jetpack | Très forte, et l'écran tremble |
 | Grande chute sans jetpack (plus de 7 cases) | Forte |
 
