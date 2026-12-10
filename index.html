@@ -149,7 +149,9 @@ function gen(){world.fill(0);
 const KEYC=['#ff3b30','#1f8bff','#ffd21f','#2fd65a','#ff5fb4'],KEYN=['rouge','bleue','jaune','verte','rose'];
 KEYC.forEach((c,k)=>{PAL[21+k]=[c,'#ffe9a0',c];PAL[26+k]=[c,'#3a3f4c',c];for(const i of[21+k,26+k])COL[i]=PAL[i].map(h=>new THREE.Color(h))});
 const KEYSPOTS=[];let kys=[0,0,0,0,0],stars=0;
-function placeKeys(){KEYSPOTS.length=0;[[20,70],[120,22],[150,95],[100,145],[10,150]].forEach(([x,z],k)=>{const t=topAt(x,z),y=Math.max(2,t-3);set(x,y,z,21+k);for(let d=-2;d<=2;d++)for(const zz of[z+d,z-d]){const xx=x+d,tt=topAt(xx,zz);if(get(xx,tt,zz)===1)set(xx,tt,zz,31)}KEYSPOTS.push({x:x+.5,z:z+.5,y,k,hint:false})})}
+function skyX(x,z,t){let y=Math.min(H-2,t+13),cx,cz;for(let it=0;it<3;it++){const h=y-t;cx=Math.round(x+h*35/60);cz=Math.round(z+h*25/60);let m=0;for(let d=-3;d<=3;d++){m=Math.max(m,topAt(cx+d,cz+d),topAt(cx+d,cz-d))}if(m+3>y)y=Math.min(H-2,m+3);else break}
+ const h=y-t;cx=Math.round(x+h*35/60);cz=Math.round(z+h*25/60);for(let d=-3;d<=3;d++){set(cx+d,y,cz+d,10);set(cx+d,y,cz-d,10)}}
+function placeKeys(){KEYSPOTS.length=0;[[20,70],[120,22],[150,95],[100,145],[10,150]].forEach(([x,z],k)=>{const t=topAt(x,z),y=Math.max(2,t-3);set(x,y,z,21+k);for(let d=-2;d<=2;d++)for(const zz of[z+d,z-d]){const xx=x+d,tt=topAt(xx,zz);if(get(xx,tt,zz)===1)set(xx,tt,zz,31)}skyX(x,z,topAt(x,z));KEYSPOTS.push({x:x+.5,z:z+.5,y,k,hint:false})})}
 let starG=null;function hudStars(){if(!starG&&typeof hero!=='undefined'){starG=new THREE.Group();starG.position.y=2.35;hero.add(starG);for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),new THREE.MeshBasicMaterial({color:'#ffd21f'}));m.rotation.z=Math.PI/4;m.position.x=(i-2)*.26;starG.add(m)}}
  if(starG)starG.children.forEach((m,i)=>m.visible=i<stars);document.getElementById('stars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
  document.getElementById('keysHud').innerHTML=kys.map((v,k)=>v===1?`<i style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 2px;vertical-align:-2px;background:${KEYC[k]};box-shadow:0 0 0 2px #fff"></i>`:'').join('')}

@@ -106,6 +106,7 @@ Pour tout remettre à zéro, il faut effacer les données du site dans le naviga
 | Vitesse à pied, en voiture et en camion | `maxS=pl.car?(pl.car.truck?13:17):7.5` |
 | Briques de la barre | `const HOT=[…]` |
 | Places des clés | `placeKeys` (aujourd'hui : (20, 70), (120, 22), (150, 95), (100, 145) et (10, 150)) |
+| Croix flottantes au-dessus des clés | `skyX` : décalées selon la direction du soleil, qui est fixe, pour que l'ombre tombe sur la clé |
 | Places des coffres | Fin de `darkCastle` |
 | Tours du château des Grognons | `tw(…)` dans `darkCastle` : taille, hauteur, portes et escalier |
 | Bonus de chaque étoile | `*(1+.12*stars)` pour la vitesse, `+.4*stars` pour la portée, `stars>=2` pour les coups forts, `3*stars` pour la hauteur du jetpack |

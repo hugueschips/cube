@@ -56,7 +56,10 @@ C'est la grande quête de l'île : 5 clés, 5 coffres et 5 étoiles.
 
 - Il y a **5 clés cachées** sur l'île : rouge, bleue, jaune, verte et rose. Chacune est un bloc de sa couleur, aux côtés dorés.
 - Elles sont **enterrées à 3 cases sous le sol** et gardées par une bande de 4 Grognons. Quand on en abat, d'autres arrivent.
-- Au-dessus de chaque clé, l'herbe dessine une **croix discrète** en diagonale, d'un vert un peu plus foncé. La clé est sous le centre de la croix.
+- Deux indices montrent où creuser :
+  - **une croix blanche flotte dans le ciel**, une dizaine de cases au-dessus du sol. Elle est décalée pour que **son ombre tombe pile sur la clé** : on peut la repérer de loin, puis suivre l'ombre ;
+  - sur le sol, l'herbe dessine une **croix discrète** en diagonale, d'un vert un peu plus foncé.
+- La clé est sous le centre de ces croix.
 - À moins de 16 cases d'une clé, un message prévient, par exemple : « Une clé rouge est cachée sous les Grognons ! ».
 - Pour prendre une clé, on creuse jusqu'à elle puis on la tape ou on la casse. Une explosion de TNT la ramasse aussi.
 - Les clés trouvées s'affichent en haut de l'écran, à côté des étoiles.
