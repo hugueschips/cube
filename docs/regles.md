@@ -54,21 +54,24 @@ C'est la grande quête de l'île : 5 clés, 5 coffres et 5 étoiles.
 
 ### Les clés
 
-- Il y a **5 clés cachées** sur l'île : rouge, bleue, jaune, verte et rose. Chacune est un bloc de sa couleur, aux côtés dorés.
-- Elles sont **enterrées à 3 cases sous le sol** et gardées par une bande de 4 Grognons. Quand on en abat, d'autres arrivent.
+- Il y a **5 clés cachées** sur l'île : rouge, bleue, jaune, verte et rose.
+- Chaque clé a **la forme d'une vraie clé**, posée à plat : un anneau, une longue tige et des dents. Elle mesure 8 cases de long sur 3 de large, dans sa couleur, avec deux reflets dorés sur l'anneau.
+- Elles sont **enterrées dans une petite cave, 4 cases sous le sol**. Une bande de 4 Grognons les garde, et quand on en abat, d'autres arrivent.
 - Deux indices montrent où creuser :
   - **une croix blanche flotte dans le ciel**, une dizaine de cases au-dessus du sol. Elle est décalée pour que **son ombre tombe pile sur la clé** : on peut la repérer de loin, puis suivre l'ombre ;
   - sur le sol, l'herbe dessine une **croix discrète** en diagonale, d'un vert un peu plus foncé.
 - La clé est sous le centre de ces croix.
 - À moins de 16 cases d'une clé, un message prévient, par exemple : « Une clé rouge est cachée sous les Grognons ! ».
-- Pour prendre une clé, on creuse jusqu'à elle puis on la tape ou on la casse. Une explosion de TNT la ramasse aussi.
+- Pour prendre une clé, on creuse jusqu'à la cave, puis **on marche dessus** : elle est ramassée toute seule.
+- Une clé n'est pas un bloc : on ne peut ni la casser ni la faire exploser. Si on creuse sous elle, **elle tombe**.
 - Les clés trouvées s'affichent en haut de l'écran, à côté des étoiles.
 
 ### Les coffres
 
-- Les **5 coffres** sont dans le château des Grognons : un dans le donjon, et un au centre de chacune des 4 tours d'angle, au rez-de-chaussée. Les tours sont creuses, avec deux portes côté cour et un escalier à l'intérieur pour monter. Chaque coffre est un bloc de la couleur d'une clé, aux côtés sombres.
-- On ouvre un coffre en le tapant ou en le cassant, **avec la clé de la même couleur**. Sans elle, un message dit : « Il faut la clé … ! ».
-- La TNT ne casse pas les coffres.
+- Les **5 coffres** sont dans le château des Grognons : un dans le donjon, et un au centre de chacune des 4 tours d'angle, au rez-de-chaussée. Les tours sont creuses, avec deux portes côté cour et un escalier à l'intérieur pour monter.
+- Un coffre est une grosse boîte sombre de **2 cases de large sur 2 de haut**. Il a une porte de la couleur de sa clé de chaque côté, avec une poignée.
+- **Les coffres sont indestructibles** : on ne peut ni les casser, ni les prendre, ni les faire exploser, ni passer à travers. Mais si on enlève les blocs dessous, **ils tombent**.
+- Pour ouvrir un coffre, **on s'en approche avec la clé de la même couleur** : les portes disparaissent et le message « Coffre … ouvert ! Une étoile de plus ! » apparaît. Sans la bonne clé, un message dit : « Il faut la clé … ! ».
 
 ### Les étoiles
 
@@ -79,7 +82,7 @@ C'est la grande quête de l'île : 5 clés, 5 coffres et 5 étoiles.
   - son jetpack monte plus vite et plus haut ;
   - ses armes touchent plus loin.
 - **À partir de 2 étoiles, tous les coups sont des coups forts**, quelle que soit l'arme. Les coups lancent alors des étincelles dorées.
-- Les clés et les étoiles sont sauvegardées. « Nouvelle île » les remet à zéro.
+- Les clés, les étoiles, et la place des clés et des coffres qui sont tombés, sont sauvegardées. « Nouvelle île » remet tout à zéro.
 
 ## Les amis
 

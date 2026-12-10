@@ -43,6 +43,7 @@ Le script est découpé en sections, signalées par des commentaires `// -------
 - Le monde **boucle** : les coordonnées sont prises modulo 160 (`wx`, `wz`). Les morceaux de 16 × 16 sont déplacés autour du joueur (`placeChunks`).
 - Le relief est tiré au hasard à chaque chargement, avec un bruit lissé (`fbm`).
 - Les villages sont toujours aux mêmes endroits : (100, 80), (30, 30), (135, 135) et (40, 125). Le château des Grognons est en (85, 18).
+- **Les clés et les coffres ne sont pas des blocs** : ce sont des objets 3D à part (`KEYSPOTS`, `SAFES`). `tickProps` les dessine et les ramasse ou ouvre quand le héros s'en approche. `propFall` les fait tomber quand rien ne les porte. `collide` traite les coffres comme des murs.
 - La plateforme du ciel est en (65, 100), à 40 cases de haut (`skyPlatform`). Les Grognons n'apparaissent pas au-dessus de 36 cases de haut.
 - Une sauvegarde garde la graine du monde (`seed`) et seulement les cases qui diffèrent du monde généré. C'est pourquoi elle reste petite. Voir [sauvegardes.md](sauvegardes.md).
 
@@ -67,8 +68,7 @@ Le script est découpé en sections, signalées par des commentaires `// -------
 | 17 | Pierre sombre (château des Grognons) |
 | 18 | Violet foncé (toits du château des Grognons) |
 | 19 | Orange vif (douves et fenêtres du château des Grognons) |
-| 21 à 25 | Clés rouge, bleue, jaune, verte et rose |
-| 26 à 30 | Coffres rouge, bleu, jaune, vert et rose |
+| 21 à 30 | Anciens blocs de clés et de coffres. Ils ne sont plus posés dans le monde, mais le code les gère encore |
 | 31 | Herbe un peu plus foncée (croix au-dessus des clés) |
 
 Les couleurs sont dans `PAL`. La barre de briques est dans `HOT`.
@@ -106,8 +106,9 @@ Pour tout remettre à zéro, il faut effacer les données du site dans le naviga
 | Vitesse à pied, en voiture et en camion | `maxS=pl.car?(pl.car.truck?13:17):7.5` |
 | Briques de la barre | `const HOT=[…]` |
 | Places des clés | `placeKeys` (aujourd'hui : (20, 70), (120, 22), (150, 95), (100, 145) et (10, 150)) |
+| Forme des clés | `KEYSHAPE` : les cases de la clé, sur une grille de 8 × 3 |
 | Croix flottantes au-dessus des clés | `skyX` : décalées selon la direction du soleil, qui est fixe, pour que l'ombre tombe sur la clé |
-| Places des coffres | Fin de `darkCastle` |
+| Places des coffres | `addSafe`, appelé à la fin de `darkCastle` |
 | Tours du château des Grognons | `tw(…)` dans `darkCastle` : taille, hauteur, portes et escalier |
 | Bonus de chaque étoile | `*(1+.12*stars)` pour la vitesse, `+.4*stars` pour la portée, `stars>=2` pour les coups forts, `3*stars` pour la hauteur du jetpack |
 
