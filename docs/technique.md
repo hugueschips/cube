@@ -69,6 +69,7 @@ Le script est découpé en sections, signalées par des commentaires `// -------
 | 19 | Orange vif (douves et fenêtres du château des Grognons) |
 | 21 à 25 | Clés rouge, bleue, jaune, verte et rose |
 | 26 à 30 | Coffres rouge, bleu, jaune, vert et rose |
+| 31 | Herbe un peu plus foncée (croix au-dessus des clés) |
 
 Les couleurs sont dans `PAL`. La barre de briques est dans `HOT`.
 
@@ -106,6 +107,7 @@ Pour tout remettre à zéro, il faut effacer les données du site dans le naviga
 | Briques de la barre | `const HOT=[…]` |
 | Places des clés | `placeKeys` (aujourd'hui : (20, 70), (120, 22), (150, 95), (100, 145) et (10, 150)) |
 | Places des coffres | Fin de `darkCastle` |
+| Tours du château des Grognons | `tw(…)` dans `darkCastle` : taille, hauteur, portes et escalier |
 | Bonus de chaque étoile | `*(1+.12*stars)` pour la vitesse, `+.4*stars` pour la portée, `stars>=2` pour les coups forts, `3*stars` pour la hauteur du jetpack |
 
 ## Point connu

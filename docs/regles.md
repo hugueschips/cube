@@ -9,7 +9,7 @@ On joue un chevalier en armure bleue et blanche, avec une épée et un bouclier.
 - Le monde mesure 160 × 160 cases et il boucle : si on marche tout droit, on revient au point de départ. Il est différent à chaque partie.
 - Il y a des collines, des montagnes, des nuages, et il fait toujours jour.
 - **4 villages**, chacun avec un puits, 4 maisons colorées et 4 habitants qui se promènent.
-- **Le château des Grognons** : un grand château sombre entouré de douves orange, avec des tours et un donjon. Le Roi Grognon y habite.
+- **Le château des Grognons** : un grand château sombre entouré de douves orange, avec 4 tours d'angle creuses (7 × 7 cases, avec un escalier) et un donjon. Le Roi Grognon y habite.
 - **La plateforme du ciel** : une grande plateforme blanche, bordée de jaune, avec une croix rose et un poteau rouge à chaque coin. Elle flotte tout en haut, au milieu des nuages, devant le point de départ et un peu à droite. On y monte en jetpack. Aucun Grognon n'apparaît là-haut : c'est un bon endroit pour construire tranquille.
 - Pour changer de monde : Pause, puis **Nouvelle île**. Attention, l'île en cours est remplacée : voir [sauvegardes.md](sauvegardes.md).
 - Les sauvegardes gardent le monde et les constructions d'une fois sur l'autre.
@@ -56,13 +56,14 @@ C'est la grande quête de l'île : 5 clés, 5 coffres et 5 étoiles.
 
 - Il y a **5 clés cachées** sur l'île : rouge, bleue, jaune, verte et rose. Chacune est un bloc de sa couleur, aux côtés dorés.
 - Elles sont **enterrées à 3 cases sous le sol** et gardées par une bande de 4 Grognons. Quand on en abat, d'autres arrivent.
+- Au-dessus de chaque clé, l'herbe dessine une **croix discrète** en diagonale, d'un vert un peu plus foncé. La clé est sous le centre de la croix.
 - À moins de 16 cases d'une clé, un message prévient, par exemple : « Une clé rouge est cachée sous les Grognons ! ».
 - Pour prendre une clé, on creuse jusqu'à elle puis on la tape ou on la casse. Une explosion de TNT la ramasse aussi.
 - Les clés trouvées s'affichent en haut de l'écran, à côté des étoiles.
 
 ### Les coffres
 
-- Les **5 coffres** sont dans le château des Grognons : un dans chacune des 4 tours d'angle, au rez-de-chaussée, et un dans le donjon. Chaque coffre est un bloc de la couleur d'une clé, aux côtés sombres.
+- Les **5 coffres** sont dans le château des Grognons : un dans le donjon, et un au centre de chacune des 4 tours d'angle, au rez-de-chaussée. Les tours sont creuses, avec deux portes côté cour et un escalier à l'intérieur pour monter. Chaque coffre est un bloc de la couleur d'une clé, aux côtés sombres.
 - On ouvre un coffre en le tapant ou en le cassant, **avec la clé de la même couleur**. Sans elle, un message dit : « Il faut la clé … ! ».
 - La TNT ne casse pas les coffres.
 

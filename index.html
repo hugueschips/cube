@@ -126,7 +126,7 @@ const W=160,D=160,H=48,CH=16,NC=W/CH;
 const PAL={1:['#4fd84a','#d98c3f','#d98c3f'],2:['#d98c3f'],3:['#aeb8c4'],4:['#c98a45','#a8652c','#c98a45'],7:['#ff3b30'],8:['#1f8bff'],9:['#ffd21f'],10:['#ffffff'],11:['#b14dff'],12:['#ff8a1f'],13:['#2fd65a'],14:['#ff5fb4'],15:['#00d2e0']};
 PAL[17]=['#3a3550'];PAL[18]=['#6a2bb0'];PAL[19]=['#ff5a1f'];
 const BRICKY={17:1,7:1,8:1,9:1,10:1,11:1,12:1,13:1,14:1,15:1};
-const HOT=[7,8,9,13,12,14,15,10,16];PAL[16]=['#ffffff'];
+const HOT=[7,8,9,13,12,14,15,10,16];PAL[16]=['#ffffff'];PAL[31]=['#43c640','#d98c3f','#d98c3f'];
 const COL={};for(const k in PAL){COL[k]=PAL[k].map(h=>new THREE.Color(h))}
 let world=new Uint8Array(W*D*H),seed=Math.random()*1000|0;
 const wx=x=>((Math.floor(x)%W)+W)%W,wz=z=>((Math.floor(z)%D)+D)%D;
@@ -149,7 +149,7 @@ function gen(){world.fill(0);
 const KEYC=['#ff3b30','#1f8bff','#ffd21f','#2fd65a','#ff5fb4'],KEYN=['rouge','bleue','jaune','verte','rose'];
 KEYC.forEach((c,k)=>{PAL[21+k]=[c,'#ffe9a0',c];PAL[26+k]=[c,'#3a3f4c',c];for(const i of[21+k,26+k])COL[i]=PAL[i].map(h=>new THREE.Color(h))});
 const KEYSPOTS=[];let kys=[0,0,0,0,0],stars=0;
-function placeKeys(){KEYSPOTS.length=0;[[20,70],[120,22],[150,95],[100,145],[10,150]].forEach(([x,z],k)=>{const t=topAt(x,z),y=Math.max(2,t-3);set(x,y,z,21+k);KEYSPOTS.push({x:x+.5,z:z+.5,y,k,hint:false})})}
+function placeKeys(){KEYSPOTS.length=0;[[20,70],[120,22],[150,95],[100,145],[10,150]].forEach(([x,z],k)=>{const t=topAt(x,z),y=Math.max(2,t-3);set(x,y,z,21+k);for(let d=-2;d<=2;d++)for(const zz of[z+d,z-d]){const xx=x+d,tt=topAt(xx,zz);if(get(xx,tt,zz)===1)set(xx,tt,zz,31)}KEYSPOTS.push({x:x+.5,z:z+.5,y,k,hint:false})})}
 let starG=null;function hudStars(){if(!starG&&typeof hero!=='undefined'){starG=new THREE.Group();starG.position.y=2.35;hero.add(starG);for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(.18,.18,.18),new THREE.MeshBasicMaterial({color:'#ffd21f'}));m.rotation.z=Math.PI/4;m.position.x=(i-2)*.26;starG.add(m)}}
  if(starG)starG.children.forEach((m,i)=>m.visible=i<stars);document.getElementById('stars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
  document.getElementById('keysHud').innerHTML=kys.map((v,k)=>v===1?`<i style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 2px;vertical-align:-2px;background:${KEYC[k]};box-shadow:0 0 0 2px #fff"></i>`:'').join('')}
@@ -171,10 +171,12 @@ function darkCastle(cx,cz){const hs=[];for(let i=-15;i<=15;i+=3)for(let j=-15;j<
  for(let j=-16;j<=-11;j++)for(let i=-2;i<=2;i++)S(i,0,j,4);
  for(let i=-11;i<=11;i++)for(let y=1;y<=9;y++)for(const[a,b]of[[i,-11],[i,11],[-11,i],[11,i]]){if(b===-11&&Math.abs(a)<=2&&y<=4)continue;S(a,y,b,y===9?18:(y===6&&Math.abs(i)%4===2)?19:17)}
  for(let i=-11;i<=11;i+=2)for(const[a,b]of[[i,-11],[i,11],[-11,i],[11,i]])S(a,10,b,17);
- const tw=(x0,z0,n,top)=>{for(let y=1;y<=top;y++)for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i===0||j===0||i===n-1||j===n-1)S(x0+i,y,z0+j,(y%5===3&&(i===n>>1||j===n>>1))?19:17);
+ const tw=(x0,z0,n,top)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++)S(x0+i,0,z0+j,17);for(let y=1;y<=top;y++)for(let i=0;i<n;i++)for(let j=0;j<n;j++){const e=i===0||j===0||i===n-1||j===n-1;S(x0+i,y,z0+j,e?((y%5===3&&(i===n>>1||j===n>>1))?19:17):0)}
+  if(n>=5){const m=n>>1,fi=x0<0?n-1:0,fj=z0<0?n-1:0,oi=m+(x0<0?1:-1),oj=m+(z0<0?1:-1);for(let y=1;y<=3;y++)for(const dd of[0,1]){S(x0+fi,y,z0+oj+(z0<0?dd:-dd),0);S(x0+oi+(x0<0?dd:-dd),y,z0+fj,0)}
+   const a=x0<0?1:n-2,b=z0<0?1:n-2,sa=x0<0?1:-1,sb=z0<0?1:-1,st=[];for(let t=4;t>=0;t--)st.push([a,b+sb*t]);for(let t=1;t<=4;t++)st.push([a+sa*t,b]);st.forEach(([i,j],k)=>{for(let y=1;y<=k+1;y++)S(x0+i,y,z0+j,y===k+1?4:17)})}
   for(let k=0;k<n;k++){const lo=k>>1,hi=n-1-(k>>1);if(lo>hi)break;for(let i=lo;i<=hi;i++)for(let j=lo;j<=hi;j++)if(i===lo||j===lo||i===hi||j===hi||lo===hi)S(x0+i,top+1+k,z0+j,18)}
   const c=x0+(n>>1),d=z0+(n>>1);for(let y=top+n;y<top+n+3;y++)S(c,y,d,17);S(c+1,top+n+2,d,7);S(c+2,top+n+2,d,7);S(c+1,top+n+1,d,7)};
- tw(-13,-13,5,15);tw(9,-13,5,15);tw(-13,9,5,15);tw(9,9,5,15);
+ tw(-14,-14,7,16);tw(8,-14,7,16);tw(-14,8,7,16);tw(8,8,7,16);
  for(let y=1;y<=18;y++)for(let i=-4;i<=4;i++)for(let j=0;j<=8;j++){if(!(Math.abs(i)===4||j===0||j===8))continue;if(j===0&&Math.abs(i)<=1&&y<=3)continue;
   let id=17;if(j===0&&y===12&&(i===-2||i===2))id=19;if(j===0&&y===9&&Math.abs(i)<=2)id=19;S(i,y,j,id)}
  for(let k=0;k<6;k++)for(let i=-5+k;i<=5-k;i++)for(let j=-1+k;j<=9-k;j++)if(i===-5+k||i===5-k||j===-1+k||j===9-k||k===5)S(i,19+k,j,18);
