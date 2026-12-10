@@ -359,8 +359,11 @@ function spawnBoss(){const e=makeEnemy(DC.x,DC.z);e.boss=true;e.hp=6;e.home=[DC.
 function dcNear(){return[DC.x+W*Math.round((pl.x-DC.x)/W),DC.z+D*Math.round((pl.z-DC.z)/D)]}
 function spawnEnemy(){const a=Math.random()*6.28,r=16+Math.random()*12,q=Math.random();makeEnemy(pl.x+Math.sin(a)*r,pl.z+Math.cos(a)*r,q<.25?'soldat':q<.4?'archer':undefined)}
 const earrows=[];
-function hitPlayer(dx,dz,dd,soft){const[a,b]=fwd();if((-dx*a-dz*b)/dd>.3&&pl.punch<=0){pl.block=.3;burst(pl.x+a*.6,pl.y+1,pl.z+b*.6,'#ffd21f',6);snd(1200,.1,'square',.05,.8);toast('Bloqué !');pl.kx=dx/dd*3;pl.kz=dz/dd*3}
- else{const k=soft?5:9;pl.kx=dx/dd*k;pl.kz=dz/dd*k;pl.vy=soft?4:6;pl.g=false;pl.hurt=.5;burst(pl.x,pl.y+1,pl.z,'#ffffff',6);snd(150,.15,'sawtooth',.05,.7)}}
+function rumble(ms,strong,weak){try{const gp=pad;if(!gp)return;const va=gp.vibrationActuator;
+ if(va&&va.playEffect)va.playEffect(va.type||'dual-rumble',{startDelay:0,duration:ms,strongMagnitude:strong,weakMagnitude:weak}).catch(()=>{});
+ else if(gp.hapticActuators&&gp.hapticActuators[0])gp.hapticActuators[0].pulse(strong,ms)}catch(e){}}
+function hitPlayer(dx,dz,dd,soft){const[a,b]=fwd();if((-dx*a-dz*b)/dd>.3&&pl.punch<=0){pl.block=.3;burst(pl.x+a*.6,pl.y+1,pl.z+b*.6,'#ffd21f',6);snd(1200,.1,'square',.05,.8);toast('Bloqué !');pl.kx=dx/dd*3;pl.kz=dz/dd*3;rumble(120,.2,.5)}
+ else{rumble(soft?200:350,soft?.5:1,soft?.4:.8);const k=soft?5:9;pl.kx=dx/dd*k;pl.kz=dz/dd*k;pl.vy=soft?4:6;pl.g=false;pl.hurt=.5;burst(pl.x,pl.y+1,pl.z,'#ffffff',6);snd(150,.15,'sawtooth',.05,.7)}}
 function shootAt(e){const m=box(.06,.06,.6,'#ff3b30',e.x,e.y+1,e.z);earrows.push({m,x:e.x,y:e.y+1.1,z:e.z,t:3});snd(1100,.06,'triangle',.03,.5)}
 function tickEArrows(dt){for(const a of earrows.slice()){a.t-=dt;const dx=pl.x-a.x,dy=pl.y+1-a.y,dz=pl.z-a.z,d=Math.hypot(dx,dy,dz);
  if(d<.8){scene.remove(a.m);earrows.splice(earrows.indexOf(a),1);const h=Math.hypot(dx,dz)||1;hitPlayer(-dx,-dz,h,true);continue}
@@ -517,7 +520,7 @@ function explode(x,y,z){const r=4.6,ks=new Set();
   if(id===16&&(dx||dy||dz)){ignite(X,Y,Z,.2+Math.random()*.2);continue}set(X,Y,Z,0);ks.add((wx(X)/CH|0)+','+(wz(Z)/CH|0))}
  for(const k of ks){const[a,b]=k.split(',').map(Number);buildChunk(a,b);for(const[ox,oz]of[[1,0],[-1,0],[0,1],[0,-1]])buildChunk((a+ox+NC)%NC,(b+oz+NC)%NC)}placeChunks();
  burst(x+.5,y+.5,z+.5,'#ff8a1f',18);burst(x+.5,y+.5,z+.5,'#ffd21f',14);burst(x+.5,y+.5,z+.5,'#555a66',12);boomSnd();
- const dd=Math.hypot(pl.x-x-.5,pl.y-y,pl.z-z-.5);shake=Math.max(shake,dd<20?.6:.2);
+ const dd=Math.hypot(pl.x-x-.5,pl.y-y,pl.z-z-.5);shake=Math.max(shake,dd<20?.6:.2);if(dd<25)rumble(dd<8?500:250,dd<8?1:.5,.6);
  if(dd<7){const k=(7-dd)/7;pl.kx=(pl.x-x-.5)/(dd||1)*14*k;pl.kz=(pl.z-z-.5)/(dd||1)*14*k;pl.vy=8+8*k;pl.g=false}
  for(const e of enemies.slice()){if(Math.hypot(e.x-x-.5,e.y-y,e.z-z-.5)<6.5){if(e.boss){hitEnemy(e,true,0,0);continue}burst(e.x,e.y+.5,e.z,'#b14dff',10);scene.remove(e.g);enemies.splice(enemies.indexOf(e),1);score++;document.getElementById('sc').textContent=score}}
  toast('BOUM !')}

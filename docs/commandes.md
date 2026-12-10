@@ -76,6 +76,19 @@ Depuis l'écran titre ou le menu Pause, choisir **Régler la manette**. Le jeu d
 
 En haut à droite, l'écran affiche « Manette ✓ » et le numéro du dernier bouton appuyé. Si on appuie sur un bouton qui ne sert à rien, un message le dit : « Bouton n°… pas réglé ».
 
+### Vibrations
+
+La manette vibre quand le héros se fait taper :
+
+| Ce qui arrive | Vibration |
+|---|---|
+| Coup d'un Grognon | Forte |
+| Flèche | Moyenne |
+| Coup bloqué par le bouclier | Courte et légère |
+| TNT qui explose près du héros | Forte si elle est tout près, plus douce si elle est plus loin |
+
+Les vibrations dépendent du navigateur et de la manette. Elles peuvent ne pas marcher dans Safari, donc Chrome ou Edge sont conseillés.
+
 ## Dans les menus
 
 - Souris : cliquer sur les boutons.
