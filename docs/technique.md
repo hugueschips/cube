@@ -34,6 +34,7 @@ Le script est découpé en sections, signalées par des commentaires `// -------
 | TNT | Mèches, bombes lancées, explosions |
 | Voitures | Voitures et camions |
 | Habitants | Villageois et leurs phrases (`SAY`) |
+| Sauvegardes | `snapshot` et `restore` (état de la partie), `saveNow`, `loadSlot`, boutons du menu Pause |
 | Boucle | `frame()` (rendu, chrono, caméra) et `step()` (une image de jeu) |
 
 ## Le monde
@@ -42,7 +43,8 @@ Le script est découpé en sections, signalées par des commentaires `// -------
 - Le monde **boucle** : les coordonnées sont prises modulo 160 (`wx`, `wz`). Les morceaux de 16 × 16 sont déplacés autour du joueur (`placeChunks`).
 - Le relief est tiré au hasard à chaque chargement, avec un bruit lissé (`fbm`).
 - Les villages sont toujours aux mêmes endroits : (100, 80), (30, 30), (135, 135) et (40, 125). Le château des Grognons est en (85, 18).
-- **Rien n'est sauvegardé** : recharger la page crée un nouveau monde.
+- La plateforme du ciel est en (65, 100), à 40 cases de haut (`skyPlatform`). Les Grognons n'apparaissent pas au-dessus de 36 cases de haut.
+- Une sauvegarde garde la graine du monde (`seed`) et seulement les cases qui diffèrent du monde généré. C'est pourquoi elle reste petite. Voir [sauvegardes.md](sauvegardes.md).
 
 ### Les blocs
 
@@ -77,6 +79,14 @@ Le jeu garde quelques réglages dans le `localStorage` du navigateur :
 | `cube-bind2` | Réglage de la manette fait avec l'assistant |
 | `cube-army` | Armée gentille activée (`1`) ou non (`0`) |
 | `cube-bonus-AAAA-M-J` | Heure de fin du bonus de 3 minutes de ce jour-là |
+| `cube-time-AAAA-M-J` | Temps de jeu de ce jour-là, en secondes (le chrono) |
+| `cube-breaks-AAAA-M-J` | Nombre de pauses des yeux déjà faites ce jour-là |
+| `cube-breakend` | Heure de fin de la pause des yeux en cours |
+| `cube-save-auto` | Sauvegarde automatique (toutes les 30 secondes) |
+| `cube-save-heure` | Sauvegarde de l'heure |
+| `cube-hour-t` | Heure de la dernière sauvegarde de l'heure |
+
+Dans la version en ligne, sur Claude, les sauvegardes `auto` et `heure` sont aussi copiées dans le compte Claude (`claude.use('db')`). Le bouton « Télécharger la sauvegarde » passe aussi par Claude (`claude.use('downloads')`). Dans la copie locale, ces deux fonctions n'existent pas : le jeu s'en passe sans erreur.
 
 Pour tout remettre à zéro, il faut effacer les données du site dans le navigateur.
 

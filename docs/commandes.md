@@ -78,7 +78,7 @@ En haut à droite, l'écran affiche « Manette ✓ » et le numéro du dernier b
 
 ### Vibrations
 
-La manette vibre quand le héros se fait taper :
+La manette vibre quand le héros se fait taper, quand il vole et quand il atterrit :
 
 | Ce qui arrive | Vibration |
 |---|---|
@@ -86,6 +86,9 @@ La manette vibre quand le héros se fait taper :
 | Flèche | Moyenne |
 | Coup bloqué par le bouclier | Courte et légère |
 | TNT qui explose près du héros | Forte si elle est tout près, plus douce si elle est plus loin |
+| Vol en jetpack | Petit ronronnement léger tant qu'on vole |
+| Atterrissage après un vol en jetpack | Très forte, et l'écran tremble |
+| Grande chute sans jetpack (plus de 7 cases) | Forte |
 
 Les vibrations dépendent du navigateur et de la manette. Elles peuvent ne pas marcher dans Safari, donc Chrome ou Edge sont conseillés.
 
@@ -102,4 +105,9 @@ Les vibrations dépendent du navigateur et de la manette. Elles peuvent ne pas m
 | Reprendre | Retour au jeu |
 | Régler la manette | Lance l'assistant |
 | Armée gentille : oui / non | Active ou retire les 10 soldats qui suivent le héros |
-| Nouvelle île | Crée un nouveau monde (les constructions sont perdues) |
+| Revenir à la sauvegarde de l'heure | Recharge la partie telle qu'elle était il y a moins d'une heure |
+| Télécharger la sauvegarde | Enregistre la partie dans un fichier (version en ligne seulement) |
+| Ouvrir un fichier | Recharge une partie depuis un fichier de sauvegarde |
+| Nouvelle île | Crée un nouveau monde, qui remplace l'île en cours |
+
+Mettre en pause sauvegarde la partie. Plus de détails : [sauvegardes.md](sauvegardes.md).

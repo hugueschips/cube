@@ -1,12 +1,19 @@
 # Temps de jeu
 
-Le jeu limite le temps de jeu de deux façons : un tour de 10 minutes pour partager la manette, et une heure du coucher.
+Le jeu limite le temps de jeu de deux façons : une pause d'une minute toutes les 10 minutes, et une heure du coucher.
 
-## Le tour de 10 minutes
+## Le chrono du jour
 
-- Le chrono « Temps », en haut à gauche, compte le temps de jeu. Il s'arrête pendant la pause et dans les menus.
-- À **10:00**, le jeu se met en pause et affiche : « 10 minutes déjà ! Passe la manette à ton frère ».
-- Le bouton **C'est parti !** remet le chrono à zéro pour le joueur suivant.
+- Le chrono « Temps », en haut à gauche, compte **tout le temps de jeu de la journée**. Au-delà d'une heure, il s'affiche en heures, minutes et secondes, par exemple 1:05:30.
+- Il ne compte que quand on joue : il s'arrête pendant la pause, dans les menus et pendant la pause des yeux.
+- Il est gardé dans le navigateur, donc il ne repart pas à zéro si on recharge la page. Il repart à zéro le lendemain.
+
+## La pause toutes les 10 minutes
+
+- Toutes les 10 minutes de jeu (à 10:00, 20:00, 30:00…), le jeu s'arrête et affiche : « Pause ! 10 minutes de jeu. Passe la manette à ton frère ».
+- Un compte à rebours d'**une minute** démarre : « Repose tes yeux une minute ».
+- Pendant ce temps, le bouton affiche « Attends… » et ne marche pas. À la fin, il devient **C'est parti !** et on peut reprendre.
+- Recharger la page ne fait pas sauter la pause : le compte à rebours continue là où il en était.
 
 ## L'heure du coucher
 
@@ -50,7 +57,8 @@ Tout se trouve dans `index.html`. Il faut ouvrir le fichier dans un éditeur de 
 
 | Réglage | Chercher | Valeur actuelle |
 |---|---|---|
-| Durée d'un tour | `TURN=600` | 600 secondes, soit 10 minutes |
+| Temps de jeu entre deux pauses | `TURN=600` | 600 secondes, soit 10 minutes |
+| Durée de la pause des yeux | `60000` (dans `startBreak`) | 60 000 millisecondes, soit 1 minute |
 | Début de l'arrêt | `19*60+40` (dans `curfewCheck`) | 19h40 |
 | Arrêt définitif | `20*60` (dans `curfewCheck`) | 20h00 |
 | Fin du blocage le matin | `6*60` (dans `curfewCheck`, deux fois) | 6h00 |
@@ -63,4 +71,4 @@ Les heures sont écrites en minutes depuis minuit : `19*60+40` veut dire 19 h et
 
 Le texte affiché à l'écran, comme « Il est 19h40 » ou « Il est 20h », est écrit à part, juste en dessous dans `curfewCheck`, et dans l'écran `curfew` en haut du fichier. Il faut le changer aussi si on change les heures.
 
-Le texte du tour, « Passe la manette à ton frère », se trouve dans l'écran `turn` en haut du fichier.
+Le texte de la pause, « Passe la manette à ton frère », se trouve dans l'écran `turn` en haut du fichier. Si on change la durée de la pause, il faut aussi changer le `1:00` affiché dans cet écran.

@@ -10,7 +10,9 @@ On joue un chevalier en armure bleue et blanche, avec une épée et un bouclier.
 - Il y a des collines, des montagnes, des nuages, et il fait toujours jour.
 - **4 villages**, chacun avec un puits, 4 maisons colorées et 4 habitants qui se promènent.
 - **Le château des Grognons** : un grand château sombre entouré de douves orange, avec des tours et un donjon. Le Roi Grognon y habite.
-- Pour changer de monde : Pause, puis **Nouvelle île**.
+- **La plateforme du ciel** : une grande plateforme blanche, bordée de jaune, avec une croix rose et un poteau rouge à chaque coin. Elle flotte tout en haut, au milieu des nuages, devant le point de départ et un peu à droite. On y monte en jetpack. Aucun Grognon n'apparaît là-haut : c'est un bon endroit pour construire tranquille.
+- Pour changer de monde : Pause, puis **Nouvelle île**. Attention, l'île en cours est remplacée : voir [sauvegardes.md](sauvegardes.md).
+- Les sauvegardes gardent le monde et les constructions d'une fois sur l'autre.
 
 ## Les briques
 
