@@ -154,7 +154,7 @@ let starG=null;function hudStars(){if(!starG&&typeof hero!=='undefined'){starG=n
  if(starG)starG.children.forEach((m,i)=>m.visible=i<stars);document.getElementById('stars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
  document.getElementById('keysHud').innerHTML=kys.map((v,k)=>v===1?`<i style="display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 2px;vertical-align:-2px;background:${KEYC[k]};box-shadow:0 0 0 2px #fff"></i>`:'').join('')}
 function collectKey(k){if(kys[k])return;kys[k]=1;hudStars();rumble(300,.6,.6);[660,880,1100].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.07),i*90));
- toast('Clé '+KEYN[k]+' trouvée ! Ouvre le coffre '+KEYN[k].replace(/e$/,'')+' du château méchant')}
+ toast('Clé '+KEYN[k]+' trouvée ! Ouvre le coffre '+['rouge','bleu','jaune','vert','rose'][k]+' du château méchant')}
 function tryOpen(bt){const id=get(...bt),k=id-26;if(kys[k]!==1){toast(kys[k]===2?'Ce coffre est déjà ouvert':'Il faut la clé '+KEYN[k]+' !');snd(200,.15,'square',.04);return}
  kys[k]=2;stars=Math.min(5,stars+1);edit(bt[0],bt[1],bt[2],0);hudStars();rumble(600,1,1);
  for(let i=0;i<6;i++)setTimeout(()=>{burst(bt[0]+.5,bt[1]+1,bt[2]+.5,['#ffd21f','#ffffff',KEYC[k]][i%3],16);snd(700+i*150,.2,'triangle',.07)},i*150);

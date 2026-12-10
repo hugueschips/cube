@@ -108,7 +108,6 @@ Pour tout remettre à zéro, il faut effacer les données du site dans le naviga
 | Places des coffres | Fin de `darkCastle` |
 | Bonus de chaque étoile | `*(1+.12*stars)` pour la vitesse, `+.4*stars` pour la portée, `stars>=2` pour les coups forts, `3*stars` pour la hauteur du jetpack |
 
-## Points connus
+## Point connu
 
-- **Nom du coffre** : quand on trouve une clé, le message dit « Ouvre le coffre roug », « jaun » ou « ros » au lieu de « rouge », « jaune » et « rose ». Ça vient de `collectKey`, qui retire le dernier « e » du nom de la clé pour accorder le mot avec « coffre ». Seuls « bleu » et « vert » sortent juste.
-- **Flèches et bouclier** : le bouclier bloque les **flèches** quand le héros leur tourne le dos, au lieu de quand il leur fait face. Le héros est aussi poussé vers l'archer au lieu de s'en éloigner. Ça vient de `tickEArrows`, qui inverse la direction envoyée à `hitPlayer`. Les coups au corps à corps marchent normalement.
+Le bouclier bloque les **flèches** quand le héros leur tourne le dos, au lieu de quand il leur fait face. Le héros est aussi poussé vers l'archer au lieu de s'en éloigner. Ça vient de `tickEArrows`, qui inverse la direction envoyée à `hitPlayer`. Les coups au corps à corps marchent normalement.
