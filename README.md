@@ -7,7 +7,8 @@ On est un chevalier invincible dans un monde sans fin. On construit avec des bri
 ## Lancer le jeu
 
 1. Double-cliquer sur `index.html` : le jeu s'ouvre dans le navigateur.
-   On peut aussi taper `make run` dans un terminal, dans ce dossier : le jeu s'ouvre dans Brave.
+   On peut aussi taper `make run` dans un terminal, dans ce dossier : le jeu s'ouvre dans Brave, **en plein écran**.
+   La première fois, macOS demande d'autoriser le Terminal à contrôler l'ordinateur : il faut accepter, et cocher le Terminal dans Réglages Système > Confidentialité et sécurité > Accessibilité.
 2. Pour jouer à la manette, la connecter en Bluetooth puis appuyer sur un de ses boutons.
 3. Cliquer sur **Jouer !**, ou appuyer sur START à la manette.
 
@@ -53,7 +54,8 @@ Tous les détails, et comment changer ces horaires : [docs/temps-de-jeu.md](docs
 
 ```
 index.html   le jeu (tout le code est dans ce fichier)
-Makefile     make run : ouvre le jeu dans Brave
+Makefile     make run : ouvre le jeu dans Brave, en plein écran
+outils/      petit script qui met Brave en plein écran
 README.md    ce fichier
 docs/        la documentation
 ```
