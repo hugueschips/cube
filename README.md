@@ -34,7 +34,7 @@ La partie se sauvegarde toute seule toutes les 30 secondes. Quand on rouvre la p
 - **Toutes les 10 minutes de jeu, une pause d'une minute** : on repose ses yeux et on passe la manette au frère. Le chrono compte tout le temps de jeu de la journée.
 - **À 19h40, le jeu s'arrête.** Avant 19h50, on peut gagner 3 minutes de plus, une fois par jour, si les dents sont brossées. Un parent doit alors répondre à une multiplication.
 - **À 20h00, c'est fini pour la journée.** Le jeu se débloque à 6h00 le lendemain.
-- **Un soir spécial**, on peut donner une autre heure de fin pour une seule date (par exemple 20h20 le 7 décembre 2026).
+- **Un soir spécial**, on peut donner une autre heure de fin pour une seule date (par exemple jusqu'à minuit le 12 décembre 2026).
 
 Tous les détails, et comment changer ces horaires : [docs/temps-de-jeu.md](docs/temps-de-jeu.md).
 

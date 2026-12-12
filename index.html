@@ -453,7 +453,7 @@ const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let cfOn=false,cfBack='title',cfQa=0,cfChk=0;
 function newQ(){const a=12+Math.random()*30|0,b=3+Math.random()*7|0;cfQa=a*b;document.getElementById('cfQ').textContent=a+' × '+b;document.getElementById('cfA').value=''}
-const EXTRA={'2026-12-7':20*60+20};
+const EXTRA={'2026-12-7':20*60+20,'2026-12-12':24*60};
 function curfewCheck(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),ex=EXTRA[dayKey()],night=ex?(m>=ex||m<6*60):(m>=19*60+40||m<6*60),hard=ex?night:(m>=20*60||m<6*60);
  const bonusEnd=+(LS('cube-bonus-'+dayKey())||0),bonusOn=bonusEnd>Date.now();const ok=!night||(!hard&&bonusOn);
  if(!ok&&!cfOn){cfOn=true;cfBack=state==='play'||state==='pause'?'pause':state==='title'?'title':'pause';if(state==='play'){state='pause'}hide('pause');show('curfew');newQ();snd(523,.3,'triangle',.08);setTimeout(()=>snd(392,.4,'triangle',.08),250)}
